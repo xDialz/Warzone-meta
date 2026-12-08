@@ -1,19 +1,175 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WZ INTEL | Personal loadout dashboard</title><style>
-:root{color-scheme:dark;--accent:#c8f36b;--muted:#a0a9a5}*{box-sizing:border-box}body{margin:0;background:#101411;color:#edf1e9;font:16px system-ui}main{max-width:1150px;margin:auto;padding:24px}header{border-bottom:1px solid #394438;padding-bottom:20px}h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.06em;margin:0;color:var(--accent)}small,p{color:var(--muted)}a{color:var(--accent)}button,input,select{font:inherit;background:#202820;color:inherit;border:1px solid #485343;border-radius:8px;padding:12px}button{cursor:pointer}button.active{background:var(--accent);color:#101411;font-weight:bold}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}input{flex:1;min-width:150px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}article{background:#1b211c;border:1px solid #394438;border-radius:12px;padding:18px}h2{margin:8px 0;font-size:23px}h2 a{text-decoration:none;color:inherit}.tag{display:inline-block;background:#36432a;color:var(--accent);padding:5px 9px;border-radius:5px;font-weight:bold} .attachment{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #394438}.attachment span:first-child{color:var(--muted)}.attachment span:last-child{text-align:right}footer{margin:30px 0}img{width:100%;height:85px;object-fit:contain} .code{overflow-wrap:anywhere} #status{min-height:24px} 
-/* Mobile-first interaction and responsive layout */
-main{padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}button,input,select{min-height:48px;min-width:0;font-size:16px}button,a,input,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}article{min-width:0;overflow-wrap:anywhere} .attachment span{min-width:0;overflow-wrap:anywhere}.attachment span:first-child{flex:0 1 40%}.attachment span:last-child{flex:1}article button{width:100%}article>a{display:inline-flex;align-items:center;min-height:44px}#games button{flex:1}#status{overflow-wrap:anywhere}.code{user-select:all} 
-@media(max-width:600px){main{padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}header{padding-bottom:14px}h1{font-size:46px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}#search{grid-column:1/-1;width:100%}#role{grid-column:1/-1}#games button{padding:10px 6px;width:100%;line-height:1.2}select{width:100%;padding:10px 8px}#cards{grid-template-columns:minmax(0,1fr)}article{padding:14px}h2{font-size:22px}img{height:100px}footer{line-height:1.65}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-[hidden]{display:none!important}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}.perk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.perk-grid article{padding:14px}.perk-grid h3{margin:8px 0}.perk-tier{margin-top:24px}.perk-tier h2{color:var(--accent)}#perk-slot{width:100%;max-width:320px}.combo{border-left:3px solid var(--accent)}
-
-.tabs{flex-wrap:wrap}.tabs button{min-width:95px;padding:10px 6px}.drop-list{display:grid;gap:8px}.drop-row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:12px}.drop-row h3{margin:0 0 4px}.drop-row p{margin:4px 0}.rank{display:grid;place-items:center;border-radius:7px;height:44px;font-weight:900;color:#171717;font-size:22px}.rank-S{background:#ff7777}.rank-A{background:#ffb16c}.rank-B{background:#f1d875}.rank-C{background:#8ec9bd}.drop-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.drop-top article{border-left:3px solid var(--accent)}.drop-top h3{margin:8px 0}.drop-note{font-size:14px;line-height:1.5}.drop-links a{display:inline-block;padding:8px 0;margin-right:14px}
-</style><main><header><small>PERSONAL LOADOUT DASHBOARD / CALL OF DUTY</small><h1>WZ INTEL<span style="color:white">.</span></h1><p>Find your next build. <a href="https://metaradar.gg/">Data by MetaRadar</a>.</p></header><nav class="tabs" aria-label="Dashboard sections"><button id="weapons-tab" class="active" aria-pressed="true">Weapons</button><button id="perks-tab" aria-pressed="false">Warzone Perks</button><button id="drops-tab" aria-pressed="false">Drop Meta</button></nav><section id="weapon-panel"><div id="games" class="controls"><button data-game="warzone" class="active" aria-pressed="true">Warzone</button><button data-game="modernwarfare4" aria-pressed="false">MW4 multiplayer</button></div><div id="status" role="status">Loading cached feed…</div><div id="patch"></div><div class="controls"><input type="search" autocapitalize="none" autocomplete="off" id="search" placeholder="Search weapon or attachment" aria-label="Search weapons"><select id="class" aria-label="Weapon class"><option value="">All classes</option></select><select id="tier" aria-label="Tier"><option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option></select><select id="role" aria-label="Range"><option value="">All roles</option><option value="close">Close range</option><option value="long">Long range</option><option value="sniper">Sniper</option></select></div><p id="count"></p><section id="cards"></section></section><section id="perk-panel" hidden><h2>Warzone perk tier list</h2><p>Battle Royale · Season 1 Reloaded · Snapshot: December 8, 2026</p><article class="combo"><span class="tag">AGGRESSIVE BUILD</span><h2>Hunter / Deft Hands / Quick Fix</h2><p>Our suggested aggressive combat package: enemy information, faster handling and health recovery to keep pushing fights.</p></article><div class="controls"><select id="perk-slot" aria-label="Filter perk slot"><option value="all">All perk slots</option><option value="1">Perk 1</option><option value="2">Perk 2</option><option value="3">Perk 3</option></select></div><div id="perk-cards"></div><article><h2>Elite perks</h2><p>A separate fourth slot acquired in matches: Athleticism (mobility), Fieldcraft (sustain), Phantom (stealth). Not ranked in the base-perk list.</p></article><p>Base rankings: <a href="https://wzstats.gg/warzone-2/loadouts/best-perks-tier-list">WZStats current tier list</a>. Meta is displayed as S tier. <a href="https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes">Official patch notes</a>.</p><p>Perk rankings are a dated snapshot, not automatically refreshed. Follow the source for newer rankings.</p></section><section id="drop-panel" hidden><h2>Resurgence Drop Meta</h2><p>Standard public Resurgence · Pregame strategy · December 8, 2026</p><div class="controls" id="drop-maps"><button data-map="zodiac" class="active" aria-pressed="true">Zodiac</button><button data-map="rebirth" aria-pressed="false">Rebirth Island</button></div><article><label for="drop-style">Your game plan</label><div class="controls"><select id="drop-style"><option value="win">Play to win</option><option value="aggro">Aggressive / fights</option><option value="safe">Lower-contact start</option></select></div><div id="drop-summary"></div><p id="map-intel" class="drop-note"></p><div class="drop-links" id="drop-links"></div></article><p class="drop-note">Color key: S = preferred, A = strong, B = situational, C = lower priority. This is a POI-based strategy heat ranking, not a geographical heatmap or measured win rate. No verified match sample is available.</p><div id="drop-cards" class="drop-list"></div><article style="margin-top:14px"><h2>Before you queue</h2><p>Pick a primary drop and a backup. Once the first safe zone is visible, favor a covered route into it rather than forcing your preferred POI. Early in the match, preserve a surviving teammate for redeploys; later, prioritize cover and positioning.</p><p class="drop-note">Win rankings emphasize centrality and rotation flexibility, then cover and exits. Aggressive rankings emphasize fight opportunities and movement options, not observed enemy traffic. Loot and circle frequencies are unmeasured. Rebirth's exact current standard-mode availability is not independently verified; the guide applies when that map is available in standard Resurgence. Sources include current map descriptions and the older Rebirth tactical atlas; changes may affect routes.</p></article></section><footer><a href="https://metaradar.gg/">Data by MetaRadar</a> · <a href="https://metaradar.gg/developers">Feed terms</a> · <a href="https://metaradar.gg/warzone-meta">Full Warzone meta</a><p>Unofficial personal display. Rankings are supplied by MetaRadar, not independently calculated. Mode-specific builds and pro statistics are not included in this feed.</p></footer></main><script>
-const $=id=>document.getElementById(id);let game='warzone',data=null,seq=0;const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};function link(text,url){let a=el('a',text);try{let u=new URL(url);if(u.protocol==='https:')a.href=u.href}catch{}return a}function render(){const root=$('cards');root.replaceChildren();if(!data)return;let q=$('search').value.toLowerCase(),c=$('class').value,t=$('tier').value,r=$('role').value;let list=data.weapons.filter(w=>(!c||w.class===c)&&(!t||w.tierLetter===t)&&(!r||`${w.role||''} ${w.build?.label||''}`.toLowerCase().includes(r))&&JSON.stringify([w.name,w.build?.attachments]).toLowerCase().includes(q));$('count').textContent=`${list.length} weapons`;for(let w of list){let card=el('article');card.append(el('span',`#${w.rank??'–'} · ${w.tierLetter||'–'} TIER`,'tag'));let h=el('h2');h.append(link(w.name,w.url));card.append(h,el('p',[w.class,w.role,w.change].filter(Boolean).join(' · ')));if(w.icons?.length){let img=el('img');img.alt='';img.loading='lazy';let i=0;img.onerror=()=>{if(++i<w.icons.length)img.src=w.icons[i];else img.remove()};img.src=w.icons[0];card.append(img)}if(w.build){card.append(el('strong',w.build.label||'Recommended build'));for(let a of w.build.attachments||[]){let row=el('div',null,'attachment');row.append(el('span',a.slot),el('span',a.name));card.append(row)}if(w.build.shareCode){card.append(el('p',w.build.shareCode,'code'));let b=el('button','Copy loadout code');b.onclick=async()=>{try{await navigator.clipboard.writeText(w.build.shareCode);b.textContent='Copied!'}catch{b.textContent='Select code above to copy'}};card.append(b)}}else card.append(el('p','No recommended build published yet.'));card.append(el('p'));card.append(link('Full stats & builds ↗',w.url));root.append(card)}if(!list.length)root.append(el('p','No matching weapons. Change your filters.'))}async function load(){const n=++seq;data=null;render();$('count').textContent='';$('patch').replaceChildren();$('status').textContent='Loading cached feed…';try{let res=await fetch(`data/${game}.json`,{cache:'no-cache'});if(!res.ok)throw Error('No cache');let d=await res.json();if(n!==seq)return;if(!Array.isArray(d.weapons)||!d.weapons.length)throw Error('Empty feed');data=d;$('status').textContent=`${d.season||d.game?.name||game} · Source updated ${d.updatedAt?new Date(d.updatedAt).toLocaleString():'unknown'}`;if(d.latestPatch)$('patch').append(link('Latest patch: '+d.latestPatch.title,d.latestPatch.url));$('class').replaceChildren(new Option('All classes',''));for(let c of d.classes||[])$('class').add(new Option(c.label,c.code));render()}catch(e){if(n!==seq)return;$('status').textContent='No cached data available. Run the Update meta workflow on GitHub first.'}}document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{game=b.dataset.game;document.querySelectorAll('[data-game]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});load()});for(let id of ['search','class','tier','role'])$(id).addEventListener('input',render);load();setInterval(load,3600000);
+:root{
+  color-scheme:dark;
+  --bg:#070708;
+  --bg-2:#0f1013;
+  --panel:#141519;
+  --panel-2:#1a1c21;
+  --border:#2a2d34;
+  --border-strong:#3b404a;
+  --text:#f5f5f5;
+  --muted:#a7aab3;
+  --red:#c1121f;
+  --red-2:#8f0d18;
+  --gold:#d4af37;
+  --gold-soft:#f1d67a;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(193,18,31,.16), transparent 28%),
+    radial-gradient(circle at top left, rgba(212,175,55,.12), transparent 24%),
+    linear-gradient(180deg,#0a0b0e 0%, #08090c 100%);
+}
+main{
+  max-width:1180px;
+  margin:auto;
+  padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+}
+header{
+  padding:10px 0 22px;
+  border-bottom:1px solid var(--border);
+}
+small,p{color:var(--muted)}
+a{color:var(--gold-soft)}
+a:hover{color:white}
+h1{
+  margin:0;
+  font-size:clamp(38px,7vw,72px);
+  line-height:.95;
+  letter-spacing:-.065em;
+  color:var(--text);
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+.brand-accent{
+  background:linear-gradient(90deg,var(--red) 0%, var(--gold) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.brand-dot{color:var(--gold)}
+button,input,select{
+  font:inherit;
+  min-height:48px;
+  min-width:0;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  color:var(--text);
+  padding:12px 14px;
+  box-shadow:none;
+}
+button{cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease}
+button:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+button.active{
+  background:linear-gradient(180deg,var(--red),var(--red-2));
+  border-color:#bb2a36;
+  color:white;
+  font-weight:700;
+  box-shadow:0 8px 20px rgba(193,18,31,.18);
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px
+}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+input{flex:1;min-width:150px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+article{
+  min-width:0;
+  overflow-wrap:anywhere;
+  background:linear-gradient(180deg,rgba(29,31,38,.96),rgba(18,19,23,.97));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+article:hover{border-color:#3a3e47}
+h2{margin:10px 0 8px;font-size:24px}
+h2 a{text-decoration:none;color:inherit}
+h2 a:hover{color:var(--gold-soft)}
+img{width:100%;height:88px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:800;
+  letter-spacing:.03em;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#23262e;
+  border:1px solid var(--border-strong);
+  color:#f6f6f7;
+}
+.tag.tier-s,.perk-s{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.45);color:var(--gold-soft)}
+.tag.tier-a,.perk-a{background:rgba(193,18,31,.14);border-color:rgba(193,18,31,.45);color:#ff7d88}
+.tag.tier-b,.perk-b{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#d9dde3}
+.tag.tier-c,.perk-c{background:rgba(82,90,104,.16);border-color:rgba(92,100,114,.35);color:#bac2cf}
+.attachment{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.attachment span{min-width:0;overflow-wrap:anywhere}
+.attachment span:first-child{flex:0 1 40%;color:var(--muted)}
+.attachment span:last-child{flex:1;text-align:right}
+footer{margin:34px 0 8px;padding-top:14px;border-top:1px solid var(--border)}
+.code{
+  overflow-wrap:anywhere;
+  user-select:all;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#101116;
+  border:1px dashed #353944;
+}
+#status{min-height:24px;overflow-wrap:anywhere}
+#patch a{text-decoration:none}
+.tabs{display:flex;gap:10px;margin:18px 0 14px}
+.tabs button{flex:1;font-weight:700}
+#games button{flex:1}
+#games button.active{background:linear-gradient(180deg,#1f2025,#17181c);border-color:#494d56;color:var(--gold-soft)}
+#games button.active::before{content:"● ";color:var(--red)}
+#count{font-weight:700;color:#dddfe5}
+#perk-slot{width:100%;max-width:320px}
+.perk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.perk-grid article{padding:16px}
+.perk-grid h3{margin:10px 0 4px;font-size:20px}
+.perk-tier{margin-top:24px}
+.perk-tier h2{display:flex;align-items:center;gap:10px}
+.combo{
+  border-left:4px solid var(--gold);
+  background:linear-gradient(180deg,rgba(212,175,55,.08),rgba(18,19,23,.97));
+}
+#perk-panel > h2{font-size:30px;margin-top:4px}
+.panel-note{
+  background:rgba(193,18,31,.08);
+  border:1px solid rgba(193,18,31,.22);
+  border-radius:14px;
+  padding:12px 14px;
+}
+[hidden]{display:none!important}
+@media(max-width:600px){
+  main{padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  header{padding-bottom:16px}
+  h1{font-size:48px}
+  .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+  #search,#role{grid-column:1/-1;width:100%}
+  #cards{grid-template-columns:minmax(0,1fr)}
+  article{padding:15px;border-radius:16px}
+  h2{font-size:22px}
+  img{height:96px}
+  footer{line-height:1.65}
+  #games button{padding:10px 6px;line-height:1.2;width:100%}
+  select{width:100%;padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style><main><header><small>PERSONAL LOADOUT DASHBOARD / CALL OF DUTY</small><h1><span class="brand-accent">WZ INTEL</span><span class="brand-dot">.</span></h1><p>Find your next build. <a href="https://metaradar.gg/">Data by MetaRadar</a>.</p></header><nav class="tabs" aria-label="Dashboard sections"><button id="weapons-tab" class="active" aria-pressed="true">Weapons</button><button id="perks-tab" aria-pressed="false">Perks</button></nav><section id="weapon-panel"><div id="games" class="controls"><button data-game="warzone" class="active" aria-pressed="true">Warzone</button><button data-game="modernwarfare4" aria-pressed="false">MW4 multiplayer</button></div><div id="status" role="status">Loading cached feed…</div><div id="patch"></div><div class="controls"><input type="search" autocapitalize="none" autocomplete="off" id="search" placeholder="Search weapon or attachment" aria-label="Search weapons"><select id="class" aria-label="Weapon class"><option value="">All classes</option></select><select id="tier" aria-label="Tier"><option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option></select><select id="role" aria-label="Range"><option value="">All roles</option><option value="close">Close range</option><option value="long">Long range</option><option value="sniper">Sniper</option></select></div><p id="count"></p><section id="cards"></section></section><section id="perk-panel" hidden><h2>Warzone perk tier list</h2><p>Battle Royale · Season 1 Reloaded · Snapshot: December 8, 2026</p><p class="panel-note">Static perk list by design. Weapon meta still updates weekly.</p><article class="combo"><span class="tag">AGGRESSIVE BUILD</span><h2>Hunter / Deft Hands / Tempered</h2><p>Our suggested all-around combat package: enemy information, faster plating and efficient armor recovery.</p></article><div class="controls"><select id="perk-slot" aria-label="Filter perk slot"><option value="all">All perk slots</option><option value="1">Perk 1</option><option value="2">Perk 2</option><option value="3">Perk 3</option></select></div><div id="perk-cards"></div><article><h2>Elite perks</h2><p>A separate fourth slot acquired in matches: Athleticism (mobility), Fieldcraft (sustain), Phantom (stealth). Not ranked in the base-perk list.</p></article><p>Base rankings: <a href="https://wzstats.gg/warzone-2/loadouts/best-perks-tier-list">WZStats current tier list</a>. Meta is displayed as S tier. <a href="https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes">Official patch notes</a>.</p><p>Perk rankings are a dated snapshot, not automatically refreshed. Follow the source for newer rankings.</p></section><footer><a href="https://metaradar.gg/">Data by MetaRadar</a> · <a href="https://metaradar.gg/developers">Feed terms</a> · <a href="https://metaradar.gg/warzone-meta">Full Warzone meta</a><p>Unofficial personal display. Rankings are supplied by MetaRadar, not independently calculated. Mode-specific builds and pro statistics are not included in this feed.</p></footer></main><script>
+const $=id=>document.getElementById(id);let game='warzone',data=null,seq=0;const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};function link(text,url){let a=el('a',text);try{let u=new URL(url);if(u.protocol==='https:')a.href=u.href}catch{}return a}function render(){const root=$('cards');root.replaceChildren();if(!data)return;let q=$('search').value.toLowerCase(),c=$('class').value,t=$('tier').value,r=$('role').value;let list=data.weapons.filter(w=>(!c||w.class===c)&&(!t||w.tierLetter===t)&&(!r||`${w.role||''} ${w.build?.label||''}`.toLowerCase().includes(r))&&JSON.stringify([w.name,w.build?.attachments]).toLowerCase().includes(q));$('count').textContent=`${list.length} weapons`;for(let w of list){let card=el('article');const tier=(w.tierLetter||'').toLowerCase(); card.append(el('span',`#${w.rank??'–'} · ${w.tierLetter||'–'} TIER`,'tag tier-'+tier));let h=el('h2');h.append(link(w.name,w.url));card.append(h,el('p',[w.class,w.role,w.change].filter(Boolean).join(' · ')));if(w.icons?.length){let img=el('img');img.alt='';img.loading='lazy';let i=0;img.onerror=()=>{if(++i<w.icons.length)img.src=w.icons[i];else img.remove()};img.src=w.icons[0];card.append(img)}if(w.build){card.append(el('strong',w.build.label||'Recommended build'));for(let a of w.build.attachments||[]){let row=el('div',null,'attachment');row.append(el('span',a.slot),el('span',a.name));card.append(row)}if(w.build.shareCode){card.append(el('p',w.build.shareCode,'code'));let b=el('button','Copy loadout code');b.onclick=async()=>{try{await navigator.clipboard.writeText(w.build.shareCode);b.textContent='Copied!'}catch{b.textContent='Select code above to copy'}};card.append(b)}}else card.append(el('p','No recommended build published yet.'));card.append(el('p'));card.append(link('Full stats & builds ↗',w.url));root.append(card)}if(!list.length)root.append(el('p','No matching weapons. Change your filters.'))}async function load(){const n=++seq;data=null;render();$('count').textContent='';$('patch').replaceChildren();$('status').textContent='Loading cached feed…';try{let res=await fetch(`data/${game}.json`,{cache:'no-cache'});if(!res.ok)throw Error('No cache');let d=await res.json();if(n!==seq)return;if(!Array.isArray(d.weapons)||!d.weapons.length)throw Error('Empty feed');data=d;$('status').textContent=`${d.season||d.game?.name||game} · Source updated ${d.updatedAt?new Date(d.updatedAt).toLocaleString():'unknown'}`;if(d.latestPatch)$('patch').append(link('Latest patch: '+d.latestPatch.title,d.latestPatch.url));$('class').replaceChildren(new Option('All classes',''));for(let c of d.classes||[])$('class').add(new Option(c.label,c.code));render()}catch(e){if(n!==seq)return;$('status').textContent='No cached data available. Run the Update meta workflow on GitHub first.'}}document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{game=b.dataset.game;document.querySelectorAll('[data-game]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});load()});for(let id of ['search','class','tier','role'])$(id).addEventListener('input',render);load();setInterval(load,3600000);
 const perks={S:[['Field Medic',1],['Tempered',3],['Hunter',1],['Scavenger',2],['Quick Fix',3],['Surveyor',1]],A:[['Deft Hands',2],['Stocked',1],['Survivor',3],['Drill Instructor',2],['Mountaineer',2],['Adaptive',2],['Incognito',1],['Berserker',3],['Wingman',3]]};
-function renderPerks(){const root=$('perk-cards');root.replaceChildren();for(const [tier,items] of Object.entries(perks)){const selected=items.filter(p=>$('perk-slot').value==='all'||String(p[1])===$('perk-slot').value);if(!selected.length)continue;const section=el('section',null,'perk-tier');section.append(el('h2',tier+' TIER '+(tier==='S'?' / META':'')));const grid=el('div',null,'perk-grid');for(const [name,slot] of selected){const card=el('article');card.append(el('span','PERK '+slot,'tag'),el('h3',name));grid.append(card)}section.append(grid);root.append(section)}}
-function switchTab(tab){for(const [id,panel] of [['weapons','weapon-panel'],['perks','perk-panel'],['drops','drop-panel']]){const on=id===tab;$(id+'-tab').classList.toggle('active',on);$(id+'-tab').setAttribute('aria-pressed',String(on));$(panel).hidden=!on;}}
-$('weapons-tab').onclick=()=>switchTab('weapons');$('perks-tab').onclick=()=>switchTab('perks');$('drops-tab').onclick=()=>switchTab('drops');$('perk-slot').onchange=renderPerks;renderPerks();
-
-const dropData={zodiac:{links:[['Official Season 1 patch notes','https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes'],['POI geography guide','https://sweatschool.app/mw4/warzone/zodiac-drop-spots/'],['Interactive Zodiac map ↗','https://metaradar.gg/warzone/maps/zodiac'],['Official map guide ↗','https://support.activision.com/modern-warfare-4/articles/modern-warfare-4-warzone-seasons']],picks:{win:['Furnace','Trackline'],aggro:['Trackline','Admin']},rows:[['Furnace','S','S','Central industrial interiors; multiple nearby routes.','Watch machinery and close-range chokepoints.'],['Trackline','A','S','Central rail corridor; trains carry 4–12 basic and 0–5 legendary boxes.','Train spawns reduced about 25% from beta; do not depend on a train. Exposed rail crossings.'],['Admin','A','S','Tall offices offer vertical fights and sightlines.','Western location can require a long cross-map rotation.'],['R&D','A','A','Research buildings offer indoor combat and cover.','Eastern positioning reduces flexibility.'],['Dispatch','B','B','Western logistics area offers an alternate start.','Plan an inward rotation.'],['Depot','B','B','Western logistics area can serve as a fallback.','Less central than Furnace.'],['Sentinel','B','A','Eastern security and overpass area offers elevation options.','Avoid exposed crossings.'],['Solar','C','B','Northern open ground offers sightlines.','Exposure and peripheral positioning.'],['Old Mines','B','B','Northeast hills and mine tunnels offer alternative routes.','Peripheral start; plan exits early.'],['Cooling','C','B','Southern industrial waterfront offers a fallback.','Waterfront limits rotation directions.']]},rebirth:{links:[['Official Turbine and Outpost refresh','https://news.blizzard.com/en-gb/article/24250352/new-modes-ranked-play-and-a-refreshed-rebirth-island-await-in-warzone'],['December playlist update','https://www.callofduty.com/patchnotes/2026/12/call-of-duty-mw4-warzone-season-1-reloaded-patch-notes'],['Current official Rebirth guide ↗','https://www.callofduty.com/guides/warzone/rebirth-island'],['Tactical atlas (older layout) ↗','https://www.callofduty.com/guides/tac-atlas-wz-rebirth-island']],picks:{win:['Headquarters','Prison'],aggro:['Control Center','Prison']},rows:[['Headquarters','S','A','Elevated buildings near Prison and multiple onward routes.','Contestable high ground.'],['Prison','S','S','Central position, large interior and rooftop.','Many entry points and exposed rooftop sightlines.'],['Control Center','A','S','Multi-level combat and access toward Prison.','Heavy contest potential.'],['Industry','A','A','Connects northern areas and Prison approaches.','Lower elevation than Prison.'],['Living Quarters','A','A','Clustered buildings offer alternate routes toward Headquarters.','Southern positioning.'],['Chemical Engineering','B','A','Industrial interiors and roof routes.','Northern positioning.'],['Bioweapons','B','B','Tall building with defensive sightlines.','Peripheral north-end location.'],['Factory','B','A','Multi-level interiors and access toward Headquarters.','Low shoreline elevation.'],['Harbor','C','B','Waterfront structures offer alternative approaches.','Peripheral and exposed to high ground.'],['Dock','C','B','Coastal fallback with routes inland.','Limited initial rotation directions.'],['Stronghold','C','B','Peripheral buildings offer a fallback start.','Longer routes toward the center.'],['Turbine','A','A','North of Prison; vertical structure with multiple entrances and interior paths.','Contested access and exposure to surrounding roofs.'],['Outpost','B','B','Unmarked site east of Stronghold with covered jetty and communications building.','Peripheral; rotate toward Living Quarters early.']]}};
-let dropMap='zodiac';function renderDrops(){let d=dropData[dropMap],style=$('drop-style').value,k=style==='win'?1:2;$('map-intel').textContent=dropMap==='zodiac'?'Verified mechanics: trains offer variable loot; tunnels support alternate routes. Rankings are editorial, not measured traffic.':'Playlist caveat: current return confirmed for Extreme; standard availability unverified. Turbine and Outpost included from the refreshed layout.';const summary=$('drop-summary');summary.replaceChildren();let top=el('div',null,'drop-top');for(let [i,name] of (style==='safe'?(dropMap==='zodiac'?['Cooling','Solar']:['Outpost','Stronghold']):d.picks[style]).entries()){let card=el('article');card.append(el('span',i?'BACKUP DROP':'PRIMARY DROP','tag'),el('h3',name));top.append(card)}summary.append(top);$('drop-links').replaceChildren(...d.links.map(([name,url])=>link(name,url)));let root=$('drop-cards');root.replaceChildren();const safe=dropMap==='zodiac'?['Cooling','Solar','Sentinel','Old Mines']:['Outpost','Stronghold','Dock','Harbor'];const rank=r=>style==='safe'?(safe.includes(r[0])?'A':'B'):r[k];for(let r of [...d.rows].sort((a,b)=>'SABC'.indexOf(rank(a))-'SABC'.indexOf(rank(b)))){let card=el('article',null,'drop-row'),detail=el('div');detail.append(el('h3',r[0]),el('p',r[3]),el('p','Tradeoff: '+r[4]));card.append(el('span',rank(r),'rank rank-'+rank(r)),detail);root.append(card)}}document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{dropMap=b.dataset.map;document.querySelectorAll('[data-map]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderDrops()});$('drop-style').onchange=renderDrops;renderDrops();
+function renderPerks(){const root=$('perk-cards');root.replaceChildren();for(const [tier,items] of Object.entries(perks)){const selected=items.filter(p=>$('perk-slot').value==='all'||String(p[1])===$('perk-slot').value);if(!selected.length)continue;const section=el('section',null,'perk-tier'); const heading=el('h2',tier+' TIER '+(tier==='S'?' / META':''),'perk-'+tier.toLowerCase()); section.append(heading);const grid=el('div',null,'perk-grid');for(const [name,slot] of selected){const card=el('article');card.append(el('span','PERK '+slot,'tag'),el('h3',name));grid.append(card)}section.append(grid);root.append(section)}}
+function switchTab(perksOn){for(const [id,on] of [['weapons-tab',!perksOn],['perks-tab',perksOn]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}$('weapon-panel').hidden=perksOn;$('perk-panel').hidden=!perksOn;}
+$('weapons-tab').onclick=()=>switchTab(false);$('perks-tab').onclick=()=>switchTab(true);$('perk-slot').onchange=renderPerks;renderPerks();
 </script></html>
